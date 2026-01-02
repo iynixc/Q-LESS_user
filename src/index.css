@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Ensure the app fills the entire browser height and width */
+html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #f9fafb; /* gray-50 */
+}
+
+/* Laptop Optimization: Grid Layout */
+@media (min-width: 1024px) {
+  /* On laptops, we turn the long vertical menu list into a 2-column grid */
+  .responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  
+  /* On very large screens, we can even go to 3 columns */
+  @media (min-width: 1536px) {
+    .responsive-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Fix spacing for the grid */
+  .responsive-grid > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+  }
+}
+
+/* Custom transitions for a premium web-app feel */
+.page-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Text wrap fixes */
+* {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
