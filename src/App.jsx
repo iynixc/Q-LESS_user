@@ -10,6 +10,7 @@ const QLessApp = () => {
   const [orderStatus, setOrderStatus] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('foods');
   const [customizingItem, setCustomizingItem] = useState(null);
+  const [notifications, setNotifications] = useState([]);
 
   const [orderHistory] = useState([
     { id: 1, date: '2024-12-07', items: 'Nasi Lemak, Iced Milo', total: 8.00, status: 'completed' },
@@ -92,6 +93,21 @@ const QLessApp = () => {
     }
   };
 
+  const showNotification = (message, type = 'info') => {
+    const id = Date.now();
+    const notification = { id, message, type };
+    setNotifications([...notifications, notification]);
+    
+    // Auto-remove notification after 3 seconds
+    setTimeout(() => {
+      setNotifications(prev => prev.filter(notif => notif.id !== id));
+    }, 3000);
+  };
+
+  const removeNotification = (id) => {
+    setNotifications(notifications.filter(notif => notif.id !== id));
+  };
+
   const removeFromCart = (cartIndex) => {
     const item = cart[cartIndex];
     if (item.qty === 1) {
@@ -113,10 +129,10 @@ const QLessApp = () => {
           <h1 className="text-3xl font-black text-blue-600 tracking-tight">Q-LESS</h1>
           <p className="text-gray-500 font-medium">University Cafeteria</p>
         </header>
-        <div className="bg-white p-2 rounded-full shadow-sm relative">
+        <button onClick={() => showNotification('You have a new update! 📢', 'info')} className="bg-white p-2 rounded-full shadow-sm relative hover:shadow-md transition-shadow cursor-pointer">
           <Bell className="w-6 h-6 text-gray-600" />
           <span className="absolute top-0 right-0 bg-red-500 w-2 h-2 rounded-full"></span>
-        </div>
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
@@ -288,6 +304,26 @@ const QLessApp = () => {
           </div>
         </div>
       )}
+
+      {/* Notification Toast Container */}
+      <div className="fixed top-6 right-6 z-[200] space-y-3 pointer-events-none">
+        {notifications.map(notif => (
+          <div 
+            key={notif.id} 
+            className={`p-4 rounded-2xl shadow-xl text-white font-medium animate-in slide-in-from-right-full duration-300 pointer-events-auto cursor-pointer ${
+              notif.type === 'success' ? 'bg-green-500' : 
+              notif.type === 'error' ? 'bg-red-500' : 
+              'bg-blue-500'
+            }`}
+            onClick={() => removeNotification(notif.id)}
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-lg">{notif.type === 'success' ? '✓' : notif.type === 'error' ? '✕' : 'ℹ'}</span>
+              <span>{notif.message}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
